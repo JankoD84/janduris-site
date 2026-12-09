@@ -1020,13 +1020,39 @@ export const hardwareCampaign: HardwareCampaign = {
 };
 
 /* Sums only verified sources in the campaign's own currency, so a USD pledge never
-   gets silently blended into a EUR percentage. Other-currency sources are returned
-   separately so the page can show them without inventing an exchange rate. Each
-   source is one verified payout per provider; do not add an estimate alongside it. */
+   gets silently blended into a EUR percentage. Each provider may appear at most once:
+   a repeated provider name would double-count the same payout, so it throws instead
+   of silently inflating the total. */
+function sumVerifiedSources(campaign: HardwareCampaign): number {
+  const seenProviders = new Set<string>();
+  let total = 0;
+  for (const source of campaign.verifiedSources) {
+    if (source.currency !== campaign.currency) continue;
+    if (seenProviders.has(source.provider)) {
+      throw new Error(
+        `${campaign.title}: duplicate verified funding source for provider "${source.provider}". Each provider must appear once in verifiedSources to avoid double-counting.`
+      );
+    }
+    seenProviders.add(source.provider);
+    total += source.amount;
+  }
+  return total;
+}
+
+/* verifiedAmount is the human-checked total; verifiedSources is its breakdown by
+   provider. They must agree in the campaign's own currency, or the page would show a
+   number nobody actually verified. Other-currency sources are returned separately so
+   the page can show them without inventing an exchange rate. */
 export function hardwareFundingProgress(campaign: HardwareCampaign = hardwareCampaign) {
   const otherCurrency = campaign.verifiedSources.filter((source) => source.currency !== campaign.currency);
+  const matchingTotal = sumVerifiedSources(campaign);
   if (campaign.verifiedAmount === null) {
     return { state: "unverified" as const, percent: 0, otherCurrency };
+  }
+  if (matchingTotal !== campaign.verifiedAmount) {
+    throw new Error(
+      `${campaign.title}: verifiedAmount (${campaign.verifiedAmount} ${campaign.currency}) does not match the sum of verifiedSources (${matchingTotal} ${campaign.currency}). Keep both in sync before publishing.`
+    );
   }
   const percent = Math.min(100, Math.round((campaign.verifiedAmount / campaign.target) * 100));
   return { state: "verified" as const, percent, otherCurrency };
@@ -1102,6 +1128,7 @@ export const sponsors: Sponsor[] = [];
 export function visibleSponsors(list: Sponsor[] = sponsors, now: Date = new Date()): Sponsor[] {
   return list.filter((sponsor) => {
     if (!sponsor.publicationConsent || !sponsor.active) return false;
+    if (new Date(sponsor.recognitionStart) > now) return false;
     if (sponsor.recognitionEnd && new Date(sponsor.recognitionEnd) < now) return false;
     return true;
   });

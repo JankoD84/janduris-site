@@ -19,6 +19,11 @@ export const metadata = pageMetadata(
   "Support independent open-source QA automation, release engineering and AI-agent tooling by Ján Ďuriš through GitHub Sponsors, including a hardware funding campaign."
 );
 
+/* This page is statically generated; without a revalidate window a sponsor's
+   recognitionStart/recognitionEnd would only be re-checked on the next deploy.
+   Re-check daily so recognition windows stay accurate without a full redeploy. */
+export const revalidate = 86400;
+
 export default function SponsorsPage() {
   const fundingProgress = hardwareFundingProgress(hardwareCampaign);
   const visible = visibleSponsors();
