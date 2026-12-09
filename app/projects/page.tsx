@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { openSource, profile, projects } from "../content";
 import { PageHeader, ProjectCard, Section, SiteShell } from "../components";
 import { pageMetadata } from "../seo";
@@ -38,6 +40,13 @@ export default function ProjectsPage() {
           <div className="grid gap-5 md:grid-cols-2">
             {projects.map((project) => <ProjectCard key={project.title} item={project} />)}
           </div>
+          <p className="mt-8 text-[0.95rem] text-muted">
+            Building and maintaining these takes time and hardware.{" "}
+            <Link href="/sponsors" className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
+              See how to support this work
+            </Link>
+            .
+          </p>
         </Section>
       </section>
     </SiteShell>

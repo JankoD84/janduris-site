@@ -27,12 +27,14 @@ export const navigation = [
   { label: "Writing", href: "/writing" },
   { label: "Hire", href: "/#hire" },
   { label: "Contact", href: "/contact" },
+  { label: "Sponsors", href: "/sponsors" },
 ];
 
 export const footerNavigation = [
   { label: "About", href: "/about" },
   { label: "CV", href: "/cv" },
   { label: "Skills", href: "/skills" },
+  { label: "Sponsors", href: "/sponsors" },
 ];
 
 export const mobileOnlyNavigation = [
@@ -963,3 +965,184 @@ export const buildingToward = [
   "AI-assisted QA workflows",
   "Smaller useful tools shipped faster",
 ];
+
+/* --- Sponsorship: hardware fund, sponsorship tiers, funding providers, sponsor registry --- */
+
+export type FundingCurrency = "EUR" | "USD";
+
+export type VerifiedFundingSource = {
+  provider: string;
+  amount: number;
+  currency: FundingCurrency;
+  verifiedOn: string;
+};
+
+export type HardwareCampaignStatus = "unverified" | "active" | "paused" | "completed";
+
+export type HardwareCampaign = {
+  title: string;
+  target: number;
+  currency: FundingCurrency;
+  status: HardwareCampaignStatus;
+  verifiedAmount: number | null;
+  lastVerifiedOn: string | null;
+  verifiedSources: VerifiedFundingSource[];
+  purpose: string[];
+  preferredSpecs: string[];
+};
+
+/* No verified contributions recorded yet. Update verifiedAmount, lastVerifiedOn and
+   verifiedSources only from a real, checked record; never estimate or round up. */
+export const hardwareCampaign: HardwareCampaign = {
+  title: "Professional Development Workstation Fund",
+  target: 1500,
+  currency: "EUR",
+  status: "unverified",
+  verifiedAmount: null,
+  lastVerifiedOn: null,
+  verifiedSources: [],
+  purpose: [
+    "Open-source software development",
+    "QA and test automation",
+    "Parallel automated test execution",
+    "AI experimentation and local model evaluation",
+    "MCP and AI agent development",
+    "Technical research and educational content",
+    "Independent professional work",
+  ],
+  preferredSpecs: [
+    "32–64 GB RAM",
+    "Modern multi-core processor",
+    "Dedicated NVIDIA GPU preferred",
+    "1 TB SSD or higher",
+    "Linux compatibility",
+  ],
+};
+
+/* Sums only verified sources in the campaign's own currency, so a USD pledge never
+   gets silently blended into a EUR percentage. Other-currency sources are returned
+   separately so the page can show them without inventing an exchange rate. Each
+   source is one verified payout per provider; do not add an estimate alongside it. */
+export function hardwareFundingProgress(campaign: HardwareCampaign = hardwareCampaign) {
+  const otherCurrency = campaign.verifiedSources.filter((source) => source.currency !== campaign.currency);
+  if (campaign.verifiedAmount === null) {
+    return { state: "unverified" as const, percent: 0, otherCurrency };
+  }
+  const percent = Math.min(100, Math.round((campaign.verifiedAmount / campaign.target) * 100));
+  return { state: "verified" as const, percent, otherCurrency };
+}
+
+export const sponsorCountGoal = { count: 10, label: "GitHub Sponsors" };
+
+export type FundingProviderStatus = "active" | "planned";
+
+export type FundingProvider = {
+  name: string;
+  status: FundingProviderStatus;
+  url?: string;
+};
+
+export const fundingProviders: FundingProvider[] = [
+  { name: "GitHub Sponsors", status: "active", url: "https://github.com/sponsors/JankoD84" },
+  { name: "Ko-fi", status: "planned" },
+  { name: "Donio", status: "planned" },
+  { name: "Hardware sponsorship partners", status: "planned" },
+];
+
+const activeProvider = fundingProviders.find((provider) => provider.status === "active" && provider.url);
+export const sponsorsUrl = activeProvider?.url ?? "https://github.com/sponsors/JankoD84";
+
+export const sponsorshipTiers = [
+  {
+    title: "Monthly Sponsorship",
+    price: "from $5/month",
+    focus: "Sustainable open-source development, project maintenance and infrastructure.",
+  },
+  {
+    title: "One-time Sponsorship",
+    price: "from $5",
+    focus: "Hardware funding and independent development support.",
+  },
+];
+
+export type SponsorCategory =
+  | "Strategic Sponsors"
+  | "Platinum Sponsors"
+  | "Gold Sponsors"
+  | "Silver Sponsors"
+  | "Bronze Sponsors"
+  | "Community Supporters"
+  | "Hardware Fund Sponsors";
+
+export const sponsorCategories: SponsorCategory[] = [
+  "Strategic Sponsors",
+  "Platinum Sponsors",
+  "Gold Sponsors",
+  "Silver Sponsors",
+  "Bronze Sponsors",
+  "Community Supporters",
+  "Hardware Fund Sponsors",
+];
+
+export type Sponsor = {
+  name: string;
+  logoUrl?: string;
+  websiteUrl?: string;
+  category: SponsorCategory;
+  recognitionStart: string;
+  recognitionEnd: string | null;
+  publicationConsent: boolean;
+  active: boolean;
+};
+
+/* No sponsors recorded yet. Add an entry only once a sponsorship is real and the
+   sponsor has given explicit publication consent; never invent a placeholder. */
+export const sponsors: Sponsor[] = [];
+
+export function visibleSponsors(list: Sponsor[] = sponsors, now: Date = new Date()): Sponsor[] {
+  return list.filter((sponsor) => {
+    if (!sponsor.publicationConsent || !sponsor.active) return false;
+    if (sponsor.recognitionEnd && new Date(sponsor.recognitionEnd) < now) return false;
+    return true;
+  });
+}
+
+export type PortfolioRepo = { name: string; description: string; tags: string[]; url: string };
+
+function repoFromOpenSource(name: string): PortfolioRepo {
+  const repo = openSource.find((item) => item.name === name);
+  if (!repo) throw new Error(`Unknown open-source repo for sponsors page: ${name}`);
+  return { name: repo.name, description: repo.description, tags: repo.tags, url: `${profile.github}/${repo.name}` };
+}
+
+/* release-gate is not in the main openSource list yet; description and stack are copied
+   verbatim from its own README and package.json ("Agent-native software release decisions
+   with human control."), not invented for this page. */
+const releaseGate: PortfolioRepo = {
+  name: "release-gate",
+  description: "Agent-native software release decisions with human control.",
+  tags: ["Next.js", "TypeScript", "WebMCP"],
+  url: `${profile.github}/release-gate`,
+};
+
+export const sponsorsPortfolioGroups: Array<{ title: string; repos: PortfolioRepo[] }> = [
+  { title: "QA & Test Automation", repos: [repoFromOpenSource("api-tests-pytest-demo"), repoFromOpenSource("flaky-playwright-lab")] },
+  { title: "Release Engineering & Intelligence", repos: [repoFromOpenSource("release-ready"), releaseGate] },
+  { title: "DevSecOps & Developer Productivity", repos: [repoFromOpenSource("gates-doctor"), repoFromOpenSource("dependabot-tamer")] },
+  { title: "SRE & Operations", repos: [repoFromOpenSource("oncall-rota"), repoFromOpenSource("expiry-radar")] },
+];
+
+export const hardwarePartnership = {
+  intro:
+    "Hardware manufacturers, retailers and technology partners can support this work directly, outside the individual sponsorship tiers above.",
+  opportunities: [
+    "Hardware sponsorship",
+    "Refurbished development equipment",
+    "Long-term equipment loans",
+    "Independent technical reviews",
+    "Development benchmarks",
+    "Public partner recognition",
+  ],
+  disclaimer:
+    "A partnership does not guarantee a positive review, editorial influence or commercial endorsement. Technical findings are reported as observed.",
+};

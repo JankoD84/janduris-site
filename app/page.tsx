@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-import { allArticles, featuredArticles, focusAreas, openSource, profile, services } from "./content";
-import { ArticleList, PrimaryLink, ReleaseVerdict, SecondaryLink, Section, SiteShell } from "./components";
+import { allArticles, featuredArticles, focusAreas, openSource, profile, services, sponsorsUrl } from "./content";
+import { ArticleList, PrimaryExternalLink, PrimaryLink, ReleaseVerdict, SecondaryLink, Section, SiteShell } from "./components";
 
 const repoUrl = (name: string) => `${profile.github}/${name}`;
 
@@ -144,6 +144,13 @@ export default function Home() {
           </p>
         </Section>
       </section>
+
+      <Section title="Support this work" lead="Independent open-source development, QA tooling and technical writing, funded directly by people who find it useful.">
+        <div className="flex flex-wrap items-center gap-3">
+          <PrimaryExternalLink href={sponsorsUrl}>Become a Sponsor</PrimaryExternalLink>
+          <SecondaryLink href="/sponsors">See sponsorship options</SecondaryLink>
+        </div>
+      </Section>
     </SiteShell>
   );
 }
