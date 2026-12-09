@@ -361,3 +361,59 @@ export function SecondaryLink({ href, children }: Readonly<{ href: string; child
     </Link>
   );
 }
+
+export function PrimaryExternalLink({ href, children }: Readonly<{ href: string; children: React.ReactNode }>) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-md bg-ink px-5 py-2.5 font-medium text-on-ink hover:bg-ink-hover">
+      {children}
+    </a>
+  );
+}
+
+export function SecondaryExternalLink({ href, children }: Readonly<{ href: string; children: React.ReactNode }>) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-md border border-ink/25 bg-surface px-5 py-2.5 font-medium text-ink hover:border-ink">
+      {children}
+    </a>
+  );
+}
+
+/* Funding progress: an honest "unverified" state is the default, since no automatic
+   sync to GitHub Sponsors or other providers exists. Only a verified percent renders a bar. */
+export function FundingMeter({
+  target,
+  currency,
+  state,
+  percent,
+}: Readonly<{ target: number; currency: string; state: "unverified" | "verified"; percent: number }>) {
+  const formattedTarget = `${currency} ${target.toLocaleString("en-US")}`;
+  if (state === "unverified") {
+    return (
+      <div className="rounded-lg border border-line bg-paper p-4 text-[0.95rem]">
+        <p className="font-medium text-ink">Funding status: unverified</p>
+        <p className="mt-1 text-body">
+          Target: {formattedTarget}. No verified contributions are recorded yet, and this figure is not synced automatically with GitHub Sponsors or any other provider.
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div>
+      <div className="flex items-baseline justify-between text-[0.95rem]">
+        <span className="font-medium text-ink">Verified progress</span>
+        <span className="text-muted">{percent}% of {formattedTarget}</span>
+      </div>
+      <div
+        role="progressbar"
+        aria-valuenow={percent}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label="Hardware fund progress"
+        className="mt-2 h-2 w-full overflow-hidden rounded-full bg-line"
+      >
+        <div className="h-full rounded-full bg-pass" style={{ width: percent + "%" }} />
+      </div>
+      <p className="mt-2 text-[0.85rem] text-muted">Verified manually against named sources; not synced in real time.</p>
+    </div>
+  );
+}
