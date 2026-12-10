@@ -118,11 +118,6 @@ Areas:
 - Internal business platform testing
 - 3rd party integrations testing
 - CRM / OMS testing
-- Vinculum
-- Radial
-- Orob
-- ORCE
-- Jakala
 - Mobile testing
 - Test cases
 - Jira
@@ -216,11 +211,6 @@ Areas:
 
 - CRM
 - OMS
-- Vinculum
-- Radial
-- Orob
-- ORCE
-- Jakala
 - NetSuite
 - Salesforce Cloud
 - Tenant management
