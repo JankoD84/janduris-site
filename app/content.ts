@@ -615,11 +615,19 @@ export const services: {
   description: string;
   includes: string[];
   url?: string;
+  tiers?: { name: string; price: string }[];
+  cta?: { label: string; href: string; external?: boolean };
 }[] = [
   {
-    title: "Flaky Playwright & CI fix",
-    price: "from €490",
-    duration: "about 5 working days",
+    title: "Flaky Playwright & CI diagnosis",
+    price: "from $149",
+    duration: "fixed-price on Upwork",
+    tiers: [
+      { name: "Diagnosis", price: "$149" },
+      { name: "Fix", price: "$690" },
+      { name: "Fix + CI hardening", price: "$990" },
+    ],
+    cta: { label: "Book on Upwork", href: profile.upwork, external: true },
     description: "For suites that fail randomly or only in CI.",
     includes: [
       "Diagnosis of your flakiest tests, with the cause for each",
@@ -627,6 +635,24 @@ export const services: {
       "CI tuned: workers, shards, timeouts, retries",
       "A short report so the problems don't come back",
     ],
+  },
+  {
+    title: "AI App Audit",
+    price: "from $490",
+    duration: "fixed-price on Upwork",
+    description: "For teams shipping LLM features without a test strategy.",
+    tiers: [
+      { name: "Quick review", price: "$490" },
+      { name: "Full audit", price: "$1,290" },
+      { name: "Audit + test suite", price: "$1,790" },
+    ],
+    includes: [
+      "Review of prompts, tool calls and failure handling",
+      "Checks for prompt injection and data leakage",
+      "Evaluation and regression test plan for AI features",
+      "Ranked list of risks with concrete fixes",
+    ],
+    cta: { label: "Book on Upwork", href: profile.upwork, external: true },
   },
   {
     title: "Release risk audit",

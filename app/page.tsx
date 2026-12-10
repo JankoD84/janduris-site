@@ -99,15 +99,24 @@ export default function Home() {
       </section>
 
       <Section id="hire" title="Hire me" lead="Fixed scope, fixed price, done in days. You get pull requests and a short report, not a slide deck.">
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {services.map((service) => (
-            <article key={service.title} className="rounded-xl border border-line bg-surface p-6 sm:p-7">
+            <article key={service.title} className="flex flex-col rounded-xl border border-line bg-surface p-6 sm:p-7">
               <h3 className="text-xl font-semibold text-ink">{service.title}</h3>
               <p className="mt-1 text-body">{service.description}</p>
               <p className="mt-4 text-ink">
                 <span className="text-2xl font-semibold">{service.price}</span>
                 <span className="ml-2 text-[0.95rem] text-muted">{service.duration}</span>
               </p>
+              {service.tiers ? (
+                <ul className="mt-3 flex flex-wrap gap-2 text-[0.85rem]">
+                  {service.tiers.map((tier) => (
+                    <li key={tier.name} className="rounded-md border border-line px-2.5 py-1 text-body">
+                      {tier.name} <span className="font-semibold text-ink">{tier.price}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               <ul className="mt-5 space-y-2 border-t border-line pt-5 text-[0.95rem] text-body">
                 {service.includes.map((line) => (
                   <li key={line} className="flex gap-2.5">
@@ -116,10 +125,18 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              {service.url ? (
-                <a href={service.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-[0.95rem] font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
-                  See audit options →
-                </a>
+              {service.cta ? (
+                <div className="mt-auto pt-6">
+                  <a href={service.cta.href} target={service.cta.external ? "_blank" : undefined} rel={service.cta.external ? "noopener noreferrer" : undefined} className="inline-block text-[0.95rem] font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
+                    {service.cta.label}
+                  </a>
+                </div>
+              ) : service.url ? (
+                <div className="mt-auto pt-6">
+                  <a href={service.url} target="_blank" rel="noopener noreferrer" className="inline-block text-[0.95rem] font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
+                    See audit options →
+                  </a>
+                </div>
               ) : null}
             </article>
           ))}
