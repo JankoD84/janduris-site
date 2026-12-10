@@ -116,6 +116,11 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              {service.url ? (
+                <a href={service.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-[0.95rem] font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
+                  See audit options →
+                </a>
+              ) : null}
             </article>
           ))}
         </div>

@@ -9,7 +9,7 @@ const shareImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "Ján Ďuriš — QA Automation & Playwright Engineer. I fix flaky tests and release-critical QA problems.",
+  alt: "Ján Ďuriš — QA Automation & Platform Engineer. I make releases reliable — from the test suite to the pipeline to the infrastructure it runs on.",
 };
 
 export function pageMetadata(path: string, title: string, description: string): Metadata {
