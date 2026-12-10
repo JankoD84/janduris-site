@@ -2,7 +2,12 @@ import { beforeIt, certifications, education, languages, openSource, profile, sk
 import { ContactLinks, PageHeader, Section, SiteShell, SkillsMatrix, TagList, WorkTimeline } from "../components";
 import { pageMetadata } from "../seo";
 
-export const metadata = pageMetadata("/cv", "CV — Ján Ďuriš", "CV of Ján Ďuriš, QA Automation & Playwright Engineer: Playwright, TypeScript, Python, API testing and CI/CD.");
+export const metadata = pageMetadata("/cv", "CV — Ján Ďuriš", "CV of Ján Ďuriš, QA Automation & Platform Engineer. Download the QA Automation or Platform / DevOps version as PDF.");
+
+const cvDownloads = [
+  { label: "Download CV — QA Automation (PDF)", href: "/cv/Jan_Duris_CV_QA_Automation.pdf" },
+  { label: "Download CV — Platform / DevOps (PDF)", href: "/cv/Jan_Duris_CV_Platform_DevOps.pdf" },
+];
 
 const cvSkills = skills.filter((group) => ["QA & Testing", "Automation", "CI/CD & DevOps", "Engineering Tools", "AI / Internal Tools"].includes(group.category));
 
@@ -14,6 +19,25 @@ export default function CvPage() {
         description={profile.message}
         intro={`${profile.location}. ${profile.availability}.`}
       />
+
+      <div className="mx-auto w-full max-w-page px-5 pb-4 sm:px-8 lg:px-12 2xl:px-16 min-[1920px]:px-24">
+        <div className="flex flex-wrap items-center gap-3">
+          {cvDownloads.map((cv, index) => (
+            <a
+              key={cv.href}
+              href={cv.href}
+              download
+              className={
+                index === 0
+                  ? "inline-flex items-center justify-center rounded-md bg-ink px-5 py-2.5 font-medium text-on-ink hover:bg-ink-hover"
+                  : "inline-flex items-center justify-center rounded-md border border-ink/25 bg-surface px-5 py-2.5 font-medium text-ink hover:border-ink"
+              }
+            >
+              {cv.label}
+            </a>
+          ))}
+        </div>
+      </div>
 
       <Section title="Experience">
         <WorkTimeline items={workHistory} />
