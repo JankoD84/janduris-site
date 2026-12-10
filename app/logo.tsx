@@ -10,7 +10,7 @@ export function Logo({ className = "" }: Readonly<{ className?: string }>) {
       </span>
       <span className="flex flex-col leading-none">
         <span className="text-[1.02rem] font-semibold tracking-[-0.01em] text-ink">Ján Ďuriš</span>
-        <span className="mt-1 hidden text-[0.72rem] font-medium text-muted sm:block">QA Automation Engineer</span>
+        <span className="mt-1 hidden text-[0.72rem] font-medium text-muted sm:block">QA Automation &amp; Platform Engineer</span>
       </span>
     </span>
   );
