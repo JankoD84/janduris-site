@@ -5,14 +5,14 @@ export const profile = {
   headline: "I make releases reliable — from the test suite to the pipeline to the infrastructure it runs on.",
   message:
     "I work across test automation, CI/CD and the infrastructure underneath: stabilising flaky E2E suites, building pipelines and quality gates, and running small self-hosted services with Docker, Cloudflare and proper monitoring.",
-  stack: "Playwright, TypeScript, Python, GitHub Actions, Docker, Linux, Cloudflare, Grafana/Prometheus/Loki",
+  stack: "Playwright, TypeScript, Python, GitHub Actions, Docker, Linux, Cloudflare, Prometheus/Grafana",
   location: "Zlín, Czechia",
   availability: "Available from 15 January 2027 for QA Automation and Platform/DevOps roles (remote CZ/EU or hybrid Brno/Prague) and freelance projects",
   proofItems: [
     { value: "4+ years", label: "in QA, from enterprise software to e-commerce" },
     { value: "7 open-source tools", label: "tests, CI tools and demos on GitHub" },
     { value: "13 articles", label: "on release decisions, on-call and QA" },
-    { value: "Dulvarn", label: "a release-control system I'm building" },
+    { value: "Self-hosted platform", label: "Linux, Docker, Cloudflare, Grafana — configs public" },
   ],
   email: "duris.janko@tutanota.com",
   linkedin: "https://www.linkedin.com/in/jduris/",
@@ -23,12 +23,75 @@ export const profile = {
 
 export const navigation = [
   { label: "Projects", href: "/projects" },
+  { label: "Platform", href: "/platform" },
   { label: "Experience", href: "/work" },
   { label: "Writing", href: "/writing" },
   { label: "Hire", href: "/#hire" },
   { label: "Contact", href: "/contact" },
-  { label: "Sponsors", href: "/sponsors" },
 ];
+
+export const platform = {
+  intro: "The self-hosted platform I run for my own projects: internal Git and CI, databases, monitoring and alerting — with no inbound web ports on the host. Every config is public and sanitized.",
+  repoUrl: "https://github.com/JankoD84/vps-platform",
+  cards: [
+    {
+      title: "Zero-trust edge",
+      status: "In use",
+      text: "Cloudflare Tunnel holds an outbound connection; UFW denies all inbound traffic except rate-limited SSH. Cloudflare Access protects Git and Grafana and requires a service token for metrics ingestion; Uptime Kuma uses its own authentication.",
+      tags: ["Cloudflare Tunnel", "Cloudflare Access", "Caddy", "UFW"],
+      path: "/blob/main/stacks/edge/compose.yml",
+    },
+    {
+      title: "Locked-down metrics ingestion",
+      status: "In use",
+      text: "Other servers push metrics with Grafana Alloy. The endpoint needs a Cloudflare Access service token and only accepts POST /api/v1/write — a leaked token cannot read data.",
+      tags: ["Grafana Alloy", "Prometheus", "Cloudflare Access"],
+      path: "/blob/main/config/caddy/Caddyfile",
+    },
+    {
+      title: "Monitoring & alerting with runbooks",
+      status: "In use",
+      text: "Prometheus, node-exporter, cAdvisor and Grafana. Host and container alerts go to Telegram, each linked to a runbook.",
+      tags: ["Prometheus", "Grafana", "cAdvisor", "Telegram"],
+      path: "/tree/main/docs/runbooks",
+    },
+    {
+      title: "Backups that are actually restored",
+      status: "In use",
+      text: "pg_dump to versioned off-site object storage with SHA-256 checks, plus a weekly automated restore into an isolated, network-less container. In use on a separate database server; rollout to this host is Planned.",
+      tags: ["PostgreSQL", "rclone"],
+      path: "/blob/main/scripts/pg-restore-verify.sh",
+    },
+    {
+      title: "Self-hosted Git & CI",
+      status: "In use",
+      text: "Forgejo with a self-hosted runner that reaches Docker only through a filtering socket proxy. GitHub Actions stays the primary CI for pull-request quality gates.",
+      tags: ["Forgejo", "GitHub Actions", "Docker"],
+      path: "/blob/main/stacks/git/compose.yml",
+    },
+    {
+      title: "Host hardening",
+      status: "In use",
+      text: "Key-only SSH without root login, fail2ban, unattended upgrades, segmented Docker networks with an internal-only data network.",
+      tags: ["Linux", "SSH", "fail2ban", "Docker"],
+      path: "/tree/main/host",
+    },
+    {
+      title: "Infrastructure as Code",
+      status: "Planned",
+      text: "Next: Cloudflare DNS, Tunnel and Access as OpenTofu code, and the host baseline as an Ansible playbook.",
+      tags: ["OpenTofu", "Ansible"],
+      path: "/blob/main/iac/README.md",
+    },
+    {
+      title: "CI for the infrastructure repo",
+      status: "In use",
+      text: "Every pull request is validated: docker compose config, promtool, caddy validate, alloy fmt, shellcheck and gitleaks.",
+      tags: ["GitHub Actions", "promtool", "shellcheck", "gitleaks"],
+      path: "/blob/main/.github/workflows/validate.yml",
+    },
+  ],
+};
 
 export const footerNavigation = [
   { label: "About", href: "/about" },

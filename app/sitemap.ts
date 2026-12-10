@@ -5,6 +5,7 @@ import { siteUrl } from "./seo";
 const routes: Array<{ path: string; priority: number }> = [
   { path: "/", priority: 1 },
   { path: "/projects", priority: 0.9 },
+  { path: "/platform", priority: 0.8 },
   { path: "/work", priority: 0.8 },
   { path: "/writing", priority: 0.8 },
   { path: "/sponsors", priority: 0.7 },
