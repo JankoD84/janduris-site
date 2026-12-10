@@ -15,6 +15,14 @@ export default function ProjectsPage() {
         title="Projects"
         description="Open-source tools and demos you can run today, and the products I'm building around release quality."
       />
+      <div className="mx-auto w-full max-w-page px-5 pt-4 sm:px-8 lg:px-12 2xl:px-16 min-[1920px]:px-24">
+        <p className="rounded-lg border border-line bg-surface p-5 text-body">
+          Public, sanitized configs for my self-hosted infrastructure.{" "}
+          <Link href="/platform" className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
+            Explore the platform →
+          </Link>
+        </p>
+      </div>
       <Section title="Open source" lead={`All public on GitHub under ${profile.github.replace("https://", "")}, with tests and CI.`}>
         <div className="space-y-12">
           {groups.map((group) => (

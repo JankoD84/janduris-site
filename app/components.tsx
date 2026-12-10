@@ -343,7 +343,7 @@ export function OpenToSection({ compact = false }: Readonly<{ compact?: boolean 
 }
 
 export function StatusBadge({ label }: Readonly<{ label: string; tone?: string }>) {
-  return <span className="shrink-0 rounded border border-line bg-paper px-2 py-0.5 text-[0.8rem] font-medium text-body">{label}</span>;
+  return <span className={"shrink-0 rounded border border-line bg-paper px-2 py-0.5 text-[0.8rem] font-medium " + (label === "Planned" ? "text-muted" : "text-body")}>{label}</span>;
 }
 
 export function PrimaryLink({ href, children }: Readonly<{ href: string; children: React.ReactNode }>) {
