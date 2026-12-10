@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { pageMetadata, siteUrl } from "./seo";
 
-const siteTitle = "Ján Ďuriš — QA Automation & Playwright Engineer";
+const siteTitle = "Ján Ďuriš — QA Automation & Platform Engineer";
 const siteDescription =
-  "I fix flaky tests and release-critical QA problems. QA Automation Engineer working with Playwright, TypeScript, Python, API testing and CI/CD. Available for freelance projects and remote roles.";
+  "QA automation, CI/CD and self-hosted infrastructure. Playwright, TypeScript, Python, GitHub Actions, Docker, Cloudflare. Available from January 2027.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

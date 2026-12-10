@@ -1,13 +1,13 @@
 export const profile = {
   name: "Ján Ďuriš",
   shortName: "Janko",
-  title: "QA Automation & Playwright Engineer",
-  headline: "I fix flaky tests and release-critical QA problems.",
+  title: "QA Automation & Platform Engineer",
+  headline: "I make releases reliable — from the test suite to the pipeline to the infrastructure it runs on.",
   message:
-    "I help engineering teams make their test automation and release pipelines more reliable: flaky E2E tests, tests that pass locally but fail in CI, missing critical-path coverage, and deciding what should actually block a release.",
-  stack: "Playwright, TypeScript, Python, API testing and CI/CD",
+    "I work across test automation, CI/CD and the infrastructure underneath: stabilising flaky E2E suites, building pipelines and quality gates, and running small self-hosted services with Docker, Cloudflare and proper monitoring.",
+  stack: "Playwright, TypeScript, Python, GitHub Actions, Docker, Linux, Cloudflare, Grafana/Prometheus/Loki",
   location: "Zlín, Czechia",
-  availability: "Available for freelance projects and remote QA automation roles",
+  availability: "Available from 15 January 2027 for QA Automation and Platform/DevOps roles (remote CZ/EU or hybrid Brno/Prague) and freelance projects",
   proofItems: [
     { value: "4+ years", label: "in QA, from enterprise software to e-commerce" },
     { value: "7 open-source tools", label: "tests, CI tools and demos on GitHub" },
@@ -42,11 +42,11 @@ export const mobileOnlyNavigation = [
 ];
 
 export const openTo = [
-  "Freelance and contract projects (remote, or hybrid Zlín / Brno)",
-  "QA Automation Engineer and SDET roles",
+  "QA Automation Engineer / SDET roles",
+  "Platform / DevOps Engineer roles (CI/CD, infrastructure as code, observability)",
   "Release engineering and CI/CD quality roles",
-  "QA audits and release risk reviews",
-  "Product QA and e-commerce QA",
+  "Remote (Czechia / EU) or hybrid Brno / Prague",
+  "Freelance: flaky tests, CI diagnosis, release risk and AI app audits",
 ];
 
 export const releaseSignal = {
@@ -348,7 +348,7 @@ export const focusAreas = [
     repos: ["release-ready", "gates-doctor", "dependabot-tamer"],
   },
   {
-    title: "Ops tooling",
+    title: "Platform & ops tooling",
     description:
       "Small, boring tools that keep on-call calm: fair rotas, expiry warnings, scripts that run in CI every day.",
     repos: ["oncall-rota", "expiry-radar"],
@@ -545,7 +545,14 @@ export const writingGroups: Array<{ topic: string; intro: string; articles: Arti
 export const allArticles = writingGroups.flatMap((group) => group.articles);
 export const featuredArticles = allArticles.filter((article) => article.featured);
 
-export const services = [
+export const services: {
+  title: string;
+  price: string;
+  duration: string;
+  description: string;
+  includes: string[];
+  url?: string;
+}[] = [
   {
     title: "Flaky Playwright & CI fix",
     price: "from €490",
@@ -559,8 +566,9 @@ export const services = [
     ],
   },
   {
-    title: "Release readiness audit",
-    price: "from €490",
+    title: "Release risk audit",
+    price: "from €249",
+    url: "https://tools.dulvarn.com/",
     duration: "about 1 week",
     description: "For teams that ship on a green build and hope.",
     includes: [
@@ -621,7 +629,6 @@ export const projects = [
   {
     title: "Wildcode Studio — Internal Builder Hub",
     status: "Internal",
-    url: "https://docs.wildcode.studio/",
     problem:
       "Experiments, infrastructure notes and product ideas need a reliable place to become maintainable systems instead of loose files.",
     built:
@@ -699,21 +706,6 @@ export const websites = [
       "Templates",
       "Audit Workflows",
     ],
-  },
-  {
-    title: "Wildcode Infrastructure Docs",
-    url: "https://docs.wildcode.studio/",
-    type: "Infrastructure documentation / Runbooks",
-    status: "Live",
-    description:
-      "Technical documentation and runbooks for Wildcode Studio infrastructure, environments and operational workflows.",
-    proof: [
-      "Documentation discipline",
-      "Infrastructure ownership",
-      "Runbook thinking",
-      "Operational responsibility",
-    ],
-    tags: ["Docs", "Infrastructure", "Runbooks", "Wildcode", "Operations"],
   },
   {
     title: "Personal Website",

@@ -93,8 +93,6 @@ Focus:
 
 Internal builder hub for product experiments, automation workflows, infrastructure, documentation and AI-assisted engineering systems.
 
-Docs: [https://docs.wildcode.studio](https://docs.wildcode.studio)
-
 Focus:
 
 - Internal tools

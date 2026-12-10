@@ -3,6 +3,8 @@ import { join } from "node:path";
 
 import { ImageResponse } from "next/og";
 
+import { profile } from "./content";
+
 /* Bundled font (latin + latin-ext for Ď, š), so the image never depends on a network font fetch at build time. */
 async function plex() {
   const dir = join(process.cwd(), "node_modules/@fontsource/ibm-plex-sans/files");
@@ -21,7 +23,7 @@ async function plex() {
   ];
 }
 
-export const alt = "Ján Ďuriš — QA Automation & Playwright Engineer. I fix flaky tests and release-critical QA problems.";
+export const alt = `${profile.name} — ${profile.title}. ${profile.headline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -38,9 +40,9 @@ export default async function OpengraphImage() {
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#F6F7F9", padding: "64px 72px", fontFamily: "IBM Plex Sans, IBM Plex Sans Ext" }}>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 640 }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 28, color: "#687185" }}>Ján Ďuriš, QA Automation &amp; Playwright Engineer</div>
-            <div style={{ fontSize: 64, fontWeight: 700, color: "#13203A", lineHeight: 1.08, marginTop: 24, letterSpacing: -1 }}>
-              I fix flaky tests and release-critical QA problems.
+            <div style={{ fontSize: 28, color: "#687185" }}>{`${profile.name}, ${profile.title}`}</div>
+            <div style={{ fontSize: 52, fontWeight: 700, color: "#13203A", lineHeight: 1.08, marginTop: 24, letterSpacing: -1 }}>
+              {profile.headline}
             </div>
           </div>
           <div style={{ fontSize: 26, color: "#3A4357" }}>janduris.vercel.app</div>
