@@ -1060,9 +1060,16 @@ export type VerifiedFundingSource = {
 
 export type HardwareCampaignStatus = "unverified" | "active" | "paused" | "completed";
 
+export type HardwareMilestone = {
+  amount: number;
+  title: string;
+  description: string;
+};
+
 export type HardwareCampaign = {
   title: string;
   target: number;
+  milestones: HardwareMilestone[];
   currency: FundingCurrency;
   status: HardwareCampaignStatus;
   verifiedAmount: number | null;
@@ -1077,6 +1084,19 @@ export type HardwareCampaign = {
 export const hardwareCampaign: HardwareCampaign = {
   title: "Professional Development Workstation Fund",
   target: 1500,
+  /* Milestone 1 matches the Ko-fi campaign goal; the last milestone equals target. */
+  milestones: [
+    {
+      amount: 550,
+      title: "Minimum: budget laptop",
+      description: "The minimum budget for a working development laptop. This is the goal of the Ko-fi campaign.",
+    },
+    {
+      amount: 1500,
+      title: "Optimal: full configuration",
+      description: "A workstation matching the preferred specifications below, for parallel test runs and local AI work.",
+    },
+  ],
   currency: "EUR",
   status: "unverified",
   verifiedAmount: null,
@@ -1151,13 +1171,15 @@ export type FundingProvider = {
 
 export const fundingProviders: FundingProvider[] = [
   { name: "GitHub Sponsors", status: "active", url: "https://github.com/sponsors/JankoD84" },
-  { name: "Ko-fi", status: "planned" },
+  { name: "Ko-fi", status: "active", url: "https://ko-fi.com/janduris" },
   { name: "Donio", status: "planned" },
   { name: "Hardware sponsorship partners", status: "planned" },
 ];
 
 const activeProvider = fundingProviders.find((provider) => provider.status === "active" && provider.url);
 export const sponsorsUrl = activeProvider?.url ?? "https://github.com/sponsors/JankoD84";
+export const koFiUrl =
+  fundingProviders.find((provider) => provider.name === "Ko-fi" && provider.status === "active")?.url ?? null;
 
 export const sponsorshipTiers = [
   {

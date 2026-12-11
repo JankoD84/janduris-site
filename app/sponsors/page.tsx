@@ -3,6 +3,7 @@ import {
   hardwareCampaign,
   hardwareFundingProgress,
   hardwarePartnership,
+  koFiUrl,
   sponsorCategories,
   sponsorCountGoal,
   sponsorsPortfolioGroups,
@@ -10,13 +11,22 @@ import {
   sponsorshipTiers,
   visibleSponsors,
 } from "../content";
-import { BulletList, Card, FundingMeter, PrimaryExternalLink, Section, SecondaryLink, SiteShell } from "../components";
+import {
+  BulletList,
+  Card,
+  FundingMeter,
+  PrimaryExternalLink,
+  Section,
+  SecondaryExternalLink,
+  SecondaryLink,
+  SiteShell,
+} from "../components";
 import { pageMetadata } from "../seo";
 
 export const metadata = pageMetadata(
   "/sponsors",
   "Sponsors — Ján Ďuriš",
-  "Support independent open-source QA automation, release engineering and AI-agent tooling by Ján Ďuriš through GitHub Sponsors, including a hardware funding campaign."
+  "Support independent open-source QA automation, release engineering and AI-agent tooling by Ján Ďuriš through GitHub Sponsors or Ko-fi, including a hardware funding campaign."
 );
 
 /* This page is statically generated; without a revalidate window a sponsor's
@@ -41,6 +51,7 @@ export default function SponsorsPage() {
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <PrimaryExternalLink href={sponsorsUrl}>Become a Sponsor</PrimaryExternalLink>
+            {koFiUrl ? <SecondaryExternalLink href={koFiUrl}>Support on Ko-fi</SecondaryExternalLink> : null}
             <SecondaryLink href="#open-source">Explore My Open Source Projects</SecondaryLink>
           </div>
         </div>
@@ -49,9 +60,23 @@ export default function SponsorsPage() {
       <Section
         id="hardware"
         title={hardwareCampaign.title}
-        lead={`Funding target: ${hardwareCampaign.currency} ${hardwareCampaign.target.toLocaleString("en-US")}.`}
+        lead={`Minimum goal: ${hardwareCampaign.currency} ${hardwareCampaign.milestones[0].amount.toLocaleString("en-US")}. Optimal configuration: ${hardwareCampaign.currency} ${hardwareCampaign.target.toLocaleString("en-US")}.`}
       >
-        <h3 className="text-lg font-semibold text-ink">What it&apos;s for</h3>
+        <h3 className="text-lg font-semibold text-ink">Funding milestones</h3>
+        <ol className="mt-3 grid gap-4 md:grid-cols-2">
+          {hardwareCampaign.milestones.map((milestone, index) => (
+            <li key={milestone.amount} className="rounded-xl border border-line bg-surface p-6">
+              <p className="text-[0.85rem] font-medium uppercase tracking-wide text-muted">Milestone {index + 1}</p>
+              <p className="mt-1 text-2xl font-semibold text-ink">
+                {hardwareCampaign.currency} {milestone.amount.toLocaleString("en-US")}
+              </p>
+              <p className="mt-1 font-medium text-ink">{milestone.title}</p>
+              <p className="mt-2 text-body">{milestone.description}</p>
+            </li>
+          ))}
+        </ol>
+
+        <h3 className="mt-8 text-lg font-semibold text-ink">What it&apos;s for</h3>
         <BulletList items={hardwareCampaign.purpose} />
 
         <h3 className="mt-8 text-lg font-semibold text-ink">Preferred equipment specifications</h3>
@@ -68,8 +93,15 @@ export default function SponsorsPage() {
           />
         </div>
 
-        <div className="mt-8">
-          <PrimaryExternalLink href={sponsorsUrl}>Fund the workstation (one-time)</PrimaryExternalLink>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          {koFiUrl ? (
+            <PrimaryExternalLink href={koFiUrl}>Fund the laptop on Ko-fi</PrimaryExternalLink>
+          ) : null}
+          {koFiUrl ? (
+            <SecondaryExternalLink href={sponsorsUrl}>One-time via GitHub Sponsors</SecondaryExternalLink>
+          ) : (
+            <PrimaryExternalLink href={sponsorsUrl}>Fund the workstation (one-time)</PrimaryExternalLink>
+          )}
         </div>
       </Section>
 
@@ -108,7 +140,7 @@ export default function SponsorsPage() {
         <Section
           id="providers"
           title="Funding providers"
-          lead="GitHub Sponsors is active today. Other providers are listed for transparency and are not yet functional payment options."
+          lead="GitHub Sponsors and Ko-fi are active today. Other providers are listed for transparency and are not yet functional payment options."
         >
           <ul className="divide-y divide-line border-y border-line">
             {fundingProviders.map((provider) => (
@@ -121,7 +153,7 @@ export default function SponsorsPage() {
                     rel="noreferrer"
                     className="text-[0.95rem] font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
                   >
-                    Active — view on GitHub Sponsors
+                    Active — view on {provider.name}
                   </a>
                 ) : (
                   <span className="text-[0.95rem] text-muted">Planned, not yet available</span>
