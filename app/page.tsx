@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { allArticles, featuredArticles, focusAreas, openSource, profile, services, sponsorsUrl } from "./content";
-import { ArticleList, PrimaryExternalLink, PrimaryLink, ReleaseVerdict, SecondaryLink, Section, SiteShell } from "./components";
+import { ArticleList, PrimaryLink, ReleaseVerdict, SecondaryExternalLink, SecondaryLink, Section, SiteShell } from "./components";
 
 const repoUrl = (name: string) => `${profile.github}/${name}`;
 
@@ -167,10 +167,10 @@ export default function Home() {
         </Section>
       </section>
 
-      <Section title="Support this work" lead="Independent open-source development, QA tooling and technical writing, funded directly by people who find it useful.">
+      <Section title="Technology partnerships" lead="Open to collaboration on QA automation, developer tools, release engineering and independent technical evaluations.">
         <div className="flex flex-wrap items-center gap-3">
-          <PrimaryExternalLink href={sponsorsUrl}>Become a Sponsor</PrimaryExternalLink>
-          <SecondaryLink href="/sponsors">See sponsorship options</SecondaryLink>
+          <PrimaryLink href="/sponsors">Explore partnership opportunities</PrimaryLink>
+          <SecondaryExternalLink href={sponsorsUrl}>Support open source</SecondaryExternalLink>
         </div>
       </Section>
     </SiteShell>

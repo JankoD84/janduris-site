@@ -49,9 +49,9 @@ export default function ProjectsPage() {
             {projects.map((project) => <ProjectCard key={project.title} item={project} />)}
           </div>
           <p className="mt-8 text-[0.95rem] text-muted">
-            Building and maintaining these takes time and hardware.{" "}
+            Open to technical collaboration and open-source partnerships.{" "}
             <Link href="/sponsors" className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
-              See how to support this work
+              Explore partnership opportunities
             </Link>
             .
           </p>
