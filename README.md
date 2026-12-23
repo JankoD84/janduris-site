@@ -49,6 +49,7 @@ The site is organized into focused pages:
 | `/projects` | Projects, products and internal systems |
 | `/websites` | Public websites and live work |
 | `/skills` | Skills matrix and languages |
+| `/sponsors` | Technology partnerships and open-source sponsorship |
 | `/contact` | Contact links and contact form |
 | `/cv` | Web CV for recruiters, collaborators and QA/release-quality clients |
 

@@ -97,7 +97,7 @@ export const footerNavigation = [
   { label: "About", href: "/about" },
   { label: "CV", href: "/cv" },
   { label: "Skills", href: "/skills" },
-  { label: "Sponsors", href: "/sponsors" },
+  { label: "Partnerships", href: "/sponsors" },
 ];
 
 export const mobileOnlyNavigation = [
@@ -1047,152 +1047,9 @@ export const buildingToward = [
   "Smaller useful tools shipped faster",
 ];
 
-/* --- Sponsorship: hardware fund, sponsorship tiers, funding providers, sponsor registry --- */
+/* --- Open-source sponsorship and technology partnerships --- */
 
-export type FundingCurrency = "EUR" | "USD";
-
-export type VerifiedFundingSource = {
-  provider: string;
-  amount: number;
-  currency: FundingCurrency;
-  verifiedOn: string;
-};
-
-export type HardwareCampaignStatus = "unverified" | "active" | "paused" | "completed";
-
-export type HardwareMilestone = {
-  amount: number;
-  title: string;
-  description: string;
-};
-
-export type HardwareCampaign = {
-  title: string;
-  target: number;
-  milestones: HardwareMilestone[];
-  currency: FundingCurrency;
-  status: HardwareCampaignStatus;
-  verifiedAmount: number | null;
-  lastVerifiedOn: string | null;
-  verifiedSources: VerifiedFundingSource[];
-  purpose: string[];
-  preferredSpecs: string[];
-};
-
-/* No verified contributions recorded yet. Update verifiedAmount, lastVerifiedOn and
-   verifiedSources only from a real, checked record; never estimate or round up. */
-export const hardwareCampaign: HardwareCampaign = {
-  title: "Professional Development Workstation Fund",
-  target: 1500,
-  /* Milestone 1 matches the Ko-fi campaign goal; the last milestone equals target. */
-  milestones: [
-    {
-      amount: 550,
-      title: "Minimum: budget laptop",
-      description: "The minimum budget for a working development laptop. This is the goal of the Ko-fi campaign.",
-    },
-    {
-      amount: 1500,
-      title: "Optimal: full configuration",
-      description: "A workstation matching the preferred specifications below, for parallel test runs and local AI work.",
-    },
-  ],
-  currency: "EUR",
-  status: "unverified",
-  verifiedAmount: null,
-  lastVerifiedOn: null,
-  verifiedSources: [],
-  purpose: [
-    "Open-source software development",
-    "QA and test automation",
-    "Parallel automated test execution",
-    "AI experimentation and local model evaluation",
-    "MCP and AI agent development",
-    "Technical research and educational content",
-    "Independent professional work",
-  ],
-  preferredSpecs: [
-    "32–64 GB RAM",
-    "Modern multi-core processor",
-    "Dedicated NVIDIA GPU preferred",
-    "1 TB SSD or higher",
-    "Linux compatibility",
-  ],
-};
-
-/* Sums only verified sources in the campaign's own currency, so a USD pledge never
-   gets silently blended into a EUR percentage. Each provider may appear at most once:
-   a repeated provider name would double-count the same payout, so it throws instead
-   of silently inflating the total. */
-function sumVerifiedSources(campaign: HardwareCampaign): number {
-  const seenProviders = new Set<string>();
-  let total = 0;
-  for (const source of campaign.verifiedSources) {
-    if (source.currency !== campaign.currency) continue;
-    if (seenProviders.has(source.provider)) {
-      throw new Error(
-        `${campaign.title}: duplicate verified funding source for provider "${source.provider}". Each provider must appear once in verifiedSources to avoid double-counting.`
-      );
-    }
-    seenProviders.add(source.provider);
-    total += source.amount;
-  }
-  return total;
-}
-
-/* verifiedAmount is the human-checked total; verifiedSources is its breakdown by
-   provider. They must agree in the campaign's own currency, or the page would show a
-   number nobody actually verified. Other-currency sources are returned separately so
-   the page can show them without inventing an exchange rate. */
-export function hardwareFundingProgress(campaign: HardwareCampaign = hardwareCampaign) {
-  const otherCurrency = campaign.verifiedSources.filter((source) => source.currency !== campaign.currency);
-  const matchingTotal = sumVerifiedSources(campaign);
-  if (campaign.verifiedAmount === null) {
-    return { state: "unverified" as const, percent: 0, otherCurrency };
-  }
-  if (matchingTotal !== campaign.verifiedAmount) {
-    throw new Error(
-      `${campaign.title}: verifiedAmount (${campaign.verifiedAmount} ${campaign.currency}) does not match the sum of verifiedSources (${matchingTotal} ${campaign.currency}). Keep both in sync before publishing.`
-    );
-  }
-  const percent = Math.min(100, Math.round((campaign.verifiedAmount / campaign.target) * 100));
-  return { state: "verified" as const, percent, otherCurrency };
-}
-
-export const sponsorCountGoal = { count: 10, label: "GitHub Sponsors" };
-
-export type FundingProviderStatus = "active" | "planned";
-
-export type FundingProvider = {
-  name: string;
-  status: FundingProviderStatus;
-  url?: string;
-};
-
-export const fundingProviders: FundingProvider[] = [
-  { name: "GitHub Sponsors", status: "active", url: "https://github.com/sponsors/JankoD84" },
-  { name: "Ko-fi", status: "active", url: "https://ko-fi.com/janduris" },
-  { name: "Donio", status: "planned" },
-  { name: "Hardware sponsorship partners", status: "planned" },
-];
-
-const activeProvider = fundingProviders.find((provider) => provider.status === "active" && provider.url);
-export const sponsorsUrl = activeProvider?.url ?? "https://github.com/sponsors/JankoD84";
-export const koFiUrl =
-  fundingProviders.find((provider) => provider.name === "Ko-fi" && provider.status === "active")?.url ?? null;
-
-export const sponsorshipTiers = [
-  {
-    title: "Monthly Sponsorship",
-    price: "from $5/month",
-    focus: "Sustainable open-source development, project maintenance and infrastructure.",
-  },
-  {
-    title: "One-time Sponsorship",
-    price: "from $5",
-    focus: "Hardware funding and independent development support.",
-  },
-];
+export const sponsorsUrl = "https://github.com/sponsors/JankoD84";
 
 export type SponsorCategory =
   | "Strategic Sponsors"
@@ -1201,7 +1058,7 @@ export type SponsorCategory =
   | "Silver Sponsors"
   | "Bronze Sponsors"
   | "Community Supporters"
-  | "Hardware Fund Sponsors";
+  | "Technology Partners";
 
 export const sponsorCategories: SponsorCategory[] = [
   "Strategic Sponsors",
@@ -1210,7 +1067,7 @@ export const sponsorCategories: SponsorCategory[] = [
   "Silver Sponsors",
   "Bronze Sponsors",
   "Community Supporters",
-  "Hardware Fund Sponsors",
+  "Technology Partners",
 ];
 
 export type Sponsor = {
@@ -1264,15 +1121,14 @@ export const sponsorsPortfolioGroups: Array<{ title: string; repos: PortfolioRep
 
 export const hardwarePartnership = {
   intro:
-    "Hardware manufacturers, retailers and technology partners can support this work directly, outside the individual sponsorship tiers above.",
+    "I welcome collaboration with hardware manufacturers, retailers, developer-tool vendors and technology teams around practical engineering use cases.",
   opportunities: [
-    "Hardware sponsorship",
-    "Refurbished development equipment",
-    "Long-term equipment loans",
-    "Independent technical reviews",
-    "Development benchmarks",
-    "Public partner recognition",
+    "Independent hardware and Linux compatibility evaluations",
+    "Reproducible benchmarks for automated testing and development workflows",
+    "Developer-tool and release-engineering demonstrations",
+    "Technical articles, feedback and documented findings",
+    "Equipment loans, evaluation units or other mutually agreed arrangements",
   ],
   disclaimer:
-    "A partnership does not guarantee a positive review, editorial influence or commercial endorsement. Technical findings are reported as observed.",
+    "Scope, deliverables and any compensation are agreed in advance. Sponsored or loaned equipment is disclosed where relevant. A partnership does not guarantee a positive review or editorial influence.",
 };
